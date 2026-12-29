@@ -18,9 +18,10 @@ class fwmh_ir_module_module(models.Model):
         return super().search_fetch(newdomain + domain , field_names, offset=offset, limit=limit,order=order)
 
     def read(self, fields=None, load='_classic_read'):
-        if self.env.context.get('active_model') == 'ir.module.module' or (self.env.context.get('params').get('action') == 'apps' and self.env.context.get('params').get('resId')):
+        ctx = self.env.context or {}
+        if ctx.get('active_model') == 'ir.module.module' or (ctx.get('params',{}).get('action') == 'apps' and ctx.get('params',{}).get('resId')):
             hideapps = self.env['fwmh_security_module'].sudo().search([('disabled','=',True)]).mapped('module_id').ids
-            if (self.env.context.get('active_id') in hideapps) or (self.env.context.get('params').get('resId') in hideapps):
+            if (ctx.get('active_id') in hideapps) or (ctx.get('params',{}).get('resId') in hideapps):
                return {}
 
         r = super().read(fields=fields, load=load)
