@@ -9,7 +9,7 @@ class fwmh_hidden_module(models.Model):
     disabled = fields.Boolean('disabled')
 
     def add_rule(self, module_id, disabled):
-        self.create({
+        self.sudo().create({
             'module_id': module_id,
             'disabled': disabled,
         })
