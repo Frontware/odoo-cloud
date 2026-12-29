@@ -8,6 +8,12 @@ class fwmh_hidden_module(models.Model):
     module_id = fields.Many2one('ir.module.module',string='Module')
     disabled = fields.Boolean('disabled')
 
+    def add_rule(self, module_id, disabled):
+        self.create({
+            'module_id': module_id,
+            'disabled': disabled,
+        })
+
 class fwmh_ir_module_module(models.Model):
     _inherit = 'ir.module.module'
 
